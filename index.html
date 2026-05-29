@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineVault — A premium movie tracker to manage your watched films and wishlist across Hollywood, Bollywood, and South Indian cinema." />
+  <title>CineVault — Movie Tracker</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a class="logo" href="#">
+        <div class="logo-icon">🎬</div>
+        <span class="logo-text">CineVault</span>
+      </a>
+      <div class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="all" id="tab-all">
+          🎞️ All Movies <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button class="nav-tab" data-tab="watched" id="tab-watched">
+          ✅ Watched <span class="tab-count" id="count-watched">0</span>
+        </button>
+        <button class="nav-tab" data-tab="wishlist" id="tab-wishlist">
+          🔖 Wishlist <span class="tab-count" id="count-wishlist">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Your Personal <span class="gold">Cinema Collection</span></h1>
+    <p>Track, rate, and curate movies across Hollywood, Bollywood &amp; South Indian cinema.</p>
+    <button class="suggest-btn" id="suggestBtn" onclick="showRandomSuggestion()">
+      🎲 Suggest a Movie
+    </button>
+  </header>
+
+  <section class="filter-bar" id="filterBar">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search movies…" autocomplete="off" />
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Language</span>
+      <select class="filter-select" id="filterLanguage">
+        <option value="all">All Languages</option>
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Telugu">Telugu</option>
+        <option value="Tamil">Tamil</option>
+        <option value="Malayalam">Malayalam</option>
+        <option value="Korean">Korean</option>
+        <option value="Japanese">Japanese</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Genre</span>
+      <select class="filter-select" id="filterGenre">
+        <option value="all">All Genres</option>
+        <option value="Action">Action</option>
+        <option value="Drama">Drama</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+        <option value="Thriller">Thriller</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Romance">Romance</option>
+        <option value="Crime">Crime</option>
+        <option value="Horror">Horror</option>
+        <option value="Sports">Sports</option>
+        <option value="Fantasy">Fantasy</option>
+        <option value="Biography">Biography</option>
+        <option value="Adventure">Adventure</option>
+        <option value="Mystery">Mystery</option>
+        <option value="Superhero">Superhero</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="stats-bar" id="statsBar">
+    <span class="stats-text" id="statsText">Showing <strong>0</strong> movies</span>
+  </div>
+
+  <main class="movies-container">
+    <div class="movie-grid" id="movieGrid"></div>
+  </main>
+
+  <div class="modal-overlay" id="suggestionModal" onclick="closeSuggestion(event)">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" onclick="closeSuggestionForce()">✕</button>
+      <div class="modal-poster" id="modalPoster"></div>
+      <div class="modal-body">
+        <div class="modal-badge-row" id="modalBadges"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+        <p class="modal-review" id="modalReview"></p>
+        <div class="modal-actions">
+          <button class="action-btn" id="modalWatchedBtn">☑️ Watched</button>
+          <button class="action-btn" id="modalWishlistBtn">📌 Wishlist</button>
+          <button class="suggest-btn modal-reshuffle" onclick="reshuffleSuggestion()">🎲 Another One</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
